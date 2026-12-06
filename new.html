@@ -395,28 +395,33 @@ button:hover {
   </div>
 </div>
 
+
 <script>
 const loveMessage =
 "I love you soooooo muchhh, you'll always be my baby and I'll always be your safe place I promise forever";
 
 let typingTimer;
 
-function openSurprise() {
+document.addEventListener("DOMContentLoaded", function () {
+  const button = document.querySelector(".surprise button");
   const message = document.getElementById("message");
-  message.style.display = "block";
-  message.textContent = "";
-  clearInterval(typingTimer);
 
-  let index = 0;
-  typingTimer = setInterval(() => {
-    message.textContent += loveMessage.charAt(index);
-    index++;
+  button.addEventListener("click", function () {
+    message.style.display = "block";
+    message.textContent = "";
 
-    if (index >= loveMessage.length) {
-      clearInterval(typingTimer);
-    }
-  }, 45);
-}
+    clearInterval(typingTimer);
+
+    let index = 0;
+
+    typingTimer = setInterval(function () {
+      message.textContent += loveMessage.charAt(index);
+      index++;
+
+      if (index >= loveMessage.length) {
+        clearInterval(typingTimer);
+      }
+    }, 45);
+  });
+});
 </script>
-</body>
-</html>
