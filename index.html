@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pink Lily Bouquet ❤️</title>
+<style>
+* { margin:0; padding:0; }
+body {
+  background:#020205;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+svg { width:min(95vw,650px); height:90vh; }
+.flower {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:sway 4s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform:rotate(-2deg); }
+  to { transform:rotate(2deg); }
+}
+.petals {
+  fill:url(#pink);
+  stroke:#ffd2e2;
+  stroke-width:2;
+  filter:url(#glow);
+}
+.stamen {
+  stroke:#ffb900;
+  stroke-width:3;
+  stroke-linecap:round;
+}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 500 700">
+<defs>
+  <radialGradient id="pink">
+    <stop offset="0%" stop-color="#ffb0a9"/>
+    <stop offset="55%" stop-color="#ff668e"/>
+    <stop offset="100%" stop-color="#d91d53"/>
+  </radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+  <filter id="fuzzy">
+    <feTurbulence type="fractalNoise" baseFrequency=".8"
+      numOctaves="2" seed="5" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise"
+      scale="2"/>
+  </filter>
+</defs>
+
+<!-- Stems -->
+<g fill="none" stroke="#229b48" stroke-width="8">
+ <path d="M250 650 Q220 460 170 250"/>
+ <path d="M250 650 Q270 430 320 230"/>
+ <path d="M250 650 Q245 450 250 100"/>
+</g>
+
+<!-- Leaves -->
+<g fill="#24994a" stroke="#65c66b" stroke-width="2">
+ <path d="M250 550 Q130 490 145 430 Q220 455 250 550"/>
+ <path d="M260 490 Q360 410 390 435 Q350 500 260 490"/>
+ <path d="M250 600 Q180 550 155 570 Q190 625 250 600"/>
+</g>
+
+<!-- Lily flower template -->
+<g class="flower" filter="url(#fuzzy)">
+
+<!-- Left flower -->
+<g transform="translate(155 265) rotate(-15)">
+ <g class="petals">
+  <path d="M0 0 Q-95 -65 -45 -175 Q5 -130 0 0"/>
+  <path d="M0 0 Q-65 -100 5 -190 Q50 -105 0 0"/>
+  <path d="M0 0 Q40 -120 95 -160 Q100 -65 0 0"/>
+  <path d="M0 0 Q110 -45 130 -110 Q75 -120 0 0"/>
+  <path d="M0 0 Q85 65 55 145 Q-10 95 0 0"/>
+  <path d="M0 0 Q-70 80 -115 40 Q-80 -20 0 0"/>
+ </g>
+ <g class="stamen">
+  <path d="M0 0 Q-35 -70 -65 -110"/>
+  <path d="M0 0 Q-5 -90 5 -125"/>
+  <path d="M0 0 Q35 -70 65 -110"/>
+  <path d="M0 0 Q65 -30 100 -55"/>
+  <path d="M0 0 Q-60 -25 -95 -45"/>
+ </g>
+ <g fill="#ffad00">
+  <ellipse cx="-65" cy="-110" rx="7" ry="13"/>
+  <ellipse cx="5" cy="-125" rx="7" ry="13"/>
+  <ellipse cx="65" cy="-110" rx="7" ry="13"/>
+  <ellipse cx="100" cy="-55" rx="7" ry="13"/>
+  <ellipse cx="-95" cy="-45" rx="7" ry="13"/>
+ </g>
+</g>
+
+<!-- Right flower -->
+<g transform="translate(330 310) rotate(18) scale(1.05)">
+ <g class="petals">
+  <path d="M0 0 Q-95 -65 -45 -175 Q5 -130 0 0"/>
+  <path d="M0 0 Q-65 -100 5 -190 Q50 -105 0 0"/>
+  <path d="M0 0 Q40 -120 95 -160 Q100 -65 0 0"/>
+  <path d="M0 0 Q110 -45 130 -110 Q75 -120 0 0"/>
+  <path d="M0 0 Q85 65 55 145 Q-10 95 0 0"/>
+  <path d="M0 0 Q-70 80 -115 40 Q-80 -20 0 0"/>
+ </g>
+ <g class="stamen">
+  <path d="M0 0 Q-35 -70 -65 -110"/>
+  <path d="M0 0 Q-5 -90 5 -125"/>
+  <path d="M0 0 Q35 -70 65 -110"/>
+  <path d="M0 0 Q65 -30 100 -55"/>
+ </g>
+ <g fill="#ffad00">
+  <circle cx="-65" cy="-110" r="8"/>
+  <circle cx="5" cy="-125" r="8"/>
+  <circle cx="65" cy="-110" r="8"/>
+  <circle cx="100" cy="-55" r="8"/>
+ </g>
+</g>
+
+<!-- Bottom flower -->
+<g transform="translate(220 450) rotate(-8) scale(.85)">
+ <g class="petals">
+  <path d="M0 0 Q-95 -65 -45 -175 Q5 -130 0 0"/>
+  <path d="M0 0 Q-65 -100 5 -190 Q50 -105 0 0"/>
+  <path d="M0 0 Q40 -120 95 -160 Q100 -65 0 0"/>
+  <path d="M0 0 Q110 -45 130 -110 Q75 -120 0 0"/>
+  <path d="M0 0 Q85 65 55 145 Q-10 95 0 0"/>
+  <path d="M0 0 Q-70 80 -115 40 Q-80 -20 0 0"/>
+ </g>
+ <g class="stamen">
+  <path d="M0 0 Q-35 -70 -65 -110"/>
+  <path d="M0 0 Q-5 -90 5 -125"/>
+  <path d="M0 0 Q35 -70 65 -110"/>
+  <path d="M0 0 Q65 -30 100 -55"/>
+ </g>
+ <g fill="#ffad00">
+  <circle cx="-65" cy="-110" r="8"/>
+  <circle cx="5" cy="-125" r="8"/>
+  <circle cx="65" cy="-110" r="8"/>
+  <circle cx="100" cy="-55" r="8"/>
+ </g>
+</g>
+</g>
+</svg>
+</body>
+</html>
