@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Baby ❤️</title>
+<title>For My Forever Love ❤️</title>
 
 <style>
 * {
@@ -12,9 +13,8 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
   overflow: hidden;
-  background: radial-gradient(ellipse at bottom, #24102b 0%, #090510 65%, #020107 100%);
+  background: radial-gradient(ellipse at bottom, #38143c, #100817 65%, #020107);
   color: white;
   font-family: Georgia, serif;
 }
@@ -23,59 +23,70 @@ body {
   position: relative;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
+/* TITLE */
+
 h1 {
   position: absolute;
-  top: 7%;
+  top: 5%;
   width: 100%;
   text-align: center;
-  font-size: clamp(24px, 5vw, 42px);
+  font-size: clamp(23px, 5vw, 42px);
   font-weight: normal;
   color: #ffd6e8;
   text-shadow: 0 0 18px #ff5caa;
-  animation: titleGlow 3s ease-in-out infinite alternate;
-  z-index: 5;
+  animation: titleGlow 3s infinite alternate;
+  z-index: 10;
 }
 
 @keyframes titleGlow {
   from { text-shadow: 0 0 10px #ff5caa; }
-  to { text-shadow: 0 0 30px #ff8acb, 0 0 55px #e42b89; }
+  to {
+    text-shadow: 0 0 30px #ff8acb, 0 0 55px #e42b89;
+  }
 }
+
+/* FLOWER GARDEN */
 
 .garden {
   position: absolute;
-  width: 100%;
-  height: 100%;
   bottom: 0;
+  width: 100%;
+  height: 90%;
+  overflow: visible;
 }
 
 .flower {
   position: absolute;
-  bottom: -5%;
-  width: 38%;
-  max-width: 300px;
-  min-width: 150px;
+  bottom: 0;
+  height: auto;
+  overflow: visible;
   transform-origin: bottom center;
   animation: sway 5s ease-in-out infinite;
 }
 
 .flower.one {
-  left: 8%;
-  height: 75%;
+  left: 0%;
+  width: 38vw;
+  max-width: 190px;
   animation-delay: -1s;
 }
 
 .flower.two {
-  left: 32%;
-  height: 88%;
+  left: 28%;
+  width: 45vw;
+  max-width: 230px;
   animation-delay: -3s;
+  z-index: 2;
 }
 
 .flower.three {
-  right: 7%;
-  height: 70%;
+  right: 0%;
+  width: 38vw;
+  max-width: 190px;
   animation-delay: -2s;
 }
 
@@ -84,19 +95,23 @@ h1 {
   50% { transform: rotate(2.5deg); }
 }
 
+/* GROWING STEMS */
+
 .stem {
   stroke: url(#stemGradient);
   stroke-width: 9;
   fill: none;
   stroke-linecap: round;
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  animation: growStem 3s ease forwards;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: growStem 4s ease forwards;
 }
 
 @keyframes growStem {
   to { stroke-dashoffset: 0; }
 }
+
+/* LEAVES */
 
 .leaf {
   fill: url(#leafGradient);
@@ -104,26 +119,52 @@ h1 {
   stroke-width: 1.5;
   transform-box: fill-box;
   transform-origin: center;
-  animation: leafOpen 2.5s ease-out forwards;
+  animation: leafOpen 3s ease-out forwards;
+  opacity: 0;
 }
 
 @keyframes leafOpen {
-  from { transform: scale(0.1) rotate(-25deg); opacity: 0; }
-  to { transform: scale(1) rotate(0deg); opacity: 1; }
+  0% {
+    transform: scale(.1) rotate(-35deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
 }
+
+/* FLOWER BLOOM */
 
 .bloom {
   transform-box: fill-box;
   transform-origin: center;
-  animation: bloom 3s cubic-bezier(.2,.8,.3,1) forwards;
+  animation: bloom 3.5s cubic-bezier(.2,.8,.3,1) both;
 }
 
+.flower.one .bloom { animation-delay: .5s; }
+.flower.two .bloom { animation-delay: 1.1s; }
+.flower.three .bloom { animation-delay: 1.7s; }
+
 @keyframes bloom {
-  0% { transform: scale(.05) rotate(-30deg); opacity: 0; }
-  45% { transform: scale(.35) rotate(12deg); opacity: 1; }
-  75% { transform: scale(1.12) rotate(-5deg); }
-  100% { transform: scale(1) rotate(0); opacity: 1; }
+  0% {
+    transform: scale(.02) rotate(-35deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(.5) rotate(12deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.08) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
 }
+
+/* PETALS */
 
 .petal {
   stroke: #ffb7d8;
@@ -131,17 +172,9 @@ h1 {
   filter: url(#petalGlow);
 }
 
-.petal-back {
-  fill: url(#petalBack);
-}
-
-.petal-front {
-  fill: url(#petalFront);
-}
-
-.petal-inner {
-  fill: url(#petalInner);
-}
+.petal-back { fill: url(#petalBack); }
+.petal-front { fill: url(#petalFront); }
+.petal-inner { fill: url(#petalInner); }
 
 .petal-vein {
   fill: none;
@@ -162,48 +195,93 @@ h1 {
   stroke-width: 1;
 }
 
+/* TWINKLING STARS */
+
 .sparkle {
   position: absolute;
   color: #ffd5ec;
-  font-size: 18px;
-  text-shadow: 0 0 12px #ff73c0;
+  font-size: 20px;
+  text-shadow: 0 0 15px #ff73c0;
   animation: twinkle 3s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: .15; transform: scale(.6); }
-  50% { opacity: 1; transform: scale(1.3); }
+  0%, 100% {
+    opacity: .15;
+    transform: scale(.6) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4) rotate(30deg);
+  }
 }
+
+/* FIREFLIES */
 
 .firefly {
   position: absolute;
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #ffe8a8;
-  box-shadow: 0 0 12px 4px #ffcf77;
+  box-shadow: 0 0 15px 5px #ffcf77;
   animation: float 7s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes float {
-  0% { transform: translate(0, 0); opacity: 0; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
   20% { opacity: 1; }
   80% { opacity: .8; }
-  100% { transform: translate(35px, -120px); opacity: 0; }
+  100% {
+    transform: translate(45px, -160px);
+    opacity: 0;
+  }
 }
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  color: #ff80b9;
+  font-size: 18px;
+  text-shadow: 0 0 12px #ff4f9a;
+  animation: heartFloat 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) rotate(0) scale(.5);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  85% { opacity: .7; }
+  100% {
+    transform: translateY(-100vh) rotate(45deg) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* SURPRISE BUTTON */
 
 .surprise {
   position: absolute;
-  bottom: 7%;
+  bottom: 3%;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 10;
+  z-index: 100;
   text-align: center;
-  width: 90%;
+  width: 94%;
 }
 
 button {
-  padding: 15px 26px;
+  padding: 14px 25px;
   border: 1px solid #ffb3d7;
   border-radius: 40px;
   background: linear-gradient(135deg, #a91e65, #e94e94);
@@ -212,201 +290,295 @@ button {
   font-family: Georgia, serif;
   cursor: pointer;
   box-shadow: 0 0 25px #e94e9466;
-  transition: transform .3s, box-shadow .3s;
+  animation: buttonGlow 2s infinite alternate;
+}
+
+@keyframes buttonGlow {
+  from { box-shadow: 0 0 12px #e94e94; }
+  to { box-shadow: 0 0 35px #ff77bb; }
 }
 
 button:hover {
   transform: scale(1.06);
-  box-shadow: 0 0 35px #ff77bb;
 }
+
+/* LOVE MESSAGE */
 
 .message {
   display: none;
-  margin: 18px auto 0;
-  max-width: 600px;
-  padding: 18px;
+  position: relative;
+  z-index: 101;
+  margin: 12px auto 0;
+  max-width: 550px;
+  max-height: 25vh;
+  overflow-y: auto;
+  padding: 15px;
   border-radius: 20px;
-  background: #18091dcc;
-  border: 1px solid #ffb3d755;
+  background: #18091dee;
+  border: 1px solid #ffb3d7;
   color: #ffe0ed;
-  font-size: clamp(17px, 3vw, 24px);
+  font-size: clamp(16px, 3vw, 22px);
   line-height: 1.6;
   text-shadow: 0 0 12px #ff6fb2;
   box-shadow: 0 0 30px #e94e9433;
 }
 
-@media (max-height: 650px) {
-  h1 { top: 3%; }
-  .flower.one { height: 65%; }
-  .flower.two { height: 75%; }
-  .flower.three { height: 62%; }
-  .surprise { bottom: 3%; }
-  .message { font-size: 16px; padding: 10px; }
+/* MOBILE */
+
+@media (max-width: 500px) {
+  .flower.one {
+    left: -3%;
+    width: 39vw;
+  }
+
+  .flower.two {
+    left: 27%;
+    width: 46vw;
+  }
+
+  .flower.three {
+    right: -3%;
+    width: 39vw;
+  }
+
+  h1 {
+    top: 6%;
+    font-size: 25px;
+  }
+
+  .surprise {
+    bottom: 2%;
+  }
+
+  .message {
+    font-size: 16px;
+    padding: 11px;
+  }
+}
+
+@media (max-height: 600px) {
+  .garden { height: 78%; }
+  h1 { top: 2%; }
+  .surprise { bottom: 1%; }
+  .message { max-height: 18vh; }
 }
 </style>
 </head>
 
 <body>
+
 <div class="scene">
-  <h1>For My Forever Love ❤️</h1>
 
-  <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <linearGradient id="stemGradient" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#174b25"/>
-        <stop offset=".45" stop-color="#68a84d"/>
-        <stop offset="1" stop-color="#1d572c"/>
-      </linearGradient>
+<h1>For My Forever Love ❤️</h1>
 
-      <linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#a0d76b"/>
-        <stop offset=".4" stop-color="#438d3e"/>
-        <stop offset="1" stop-color="#123c22"/>
-      </linearGradient>
+<!-- SVG FLOWER DEFINITIONS -->
 
-      <radialGradient id="petalFront" cx="50%" cy="75%" r="80%">
-        <stop offset="0" stop-color="#fff0f6"/>
-        <stop offset=".25" stop-color="#ff9bc9"/>
-        <stop offset=".62" stop-color="#ed438e"/>
-        <stop offset="1" stop-color="#8c164d"/>
-      </radialGradient>
+<svg width="0" height="0" style="position:absolute">
+<defs>
 
-      <radialGradient id="petalBack" cx="50%" cy="80%" r="85%">
-        <stop offset="0" stop-color="#ffc8e0"/>
-        <stop offset=".45" stop-color="#f35c9d"/>
-        <stop offset="1" stop-color="#78113f"/>
-      </radialGradient>
+<linearGradient id="stemGradient" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#174b25"/>
+<stop offset=".45" stop-color="#68a84d"/>
+<stop offset="1" stop-color="#1d572c"/>
+</linearGradient>
 
-      <radialGradient id="petalInner" cx="50%" cy="90%" r="75%">
-        <stop offset="0" stop-color="#fff6b2"/>
-        <stop offset=".2" stop-color="#ffb64a"/>
-        <stop offset=".55" stop-color="#ff6c9e"/>
-        <stop offset="1" stop-color="#bd2367"/>
-      </radialGradient>
+<linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a0d76b"/>
+<stop offset=".4" stop-color="#438d3e"/>
+<stop offset="1" stop-color="#123c22"/>
+</linearGradient>
 
-      <filter id="petalGlow" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="3" result="blur"/>
-        <feMerge>
-          <feMergeNode in="blur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
+<radialGradient id="petalFront" cx="50%" cy="75%" r="80%">
+<stop offset="0" stop-color="#fff0f6"/>
+<stop offset=".25" stop-color="#ff9bc9"/>
+<stop offset=".62" stop-color="#ed438e"/>
+<stop offset="1" stop-color="#8c164d"/>
+</radialGradient>
 
-      <g id="lilyHead">
-        <!-- Back petals -->
-        <g class="petal petal-back">
-          <path d="M0 0 C-35 -18 -65 -85 -25 -125 C-5 -145 10 -90 0 0Z"/>
-          <path d="M0 0 C35 -18 65 -85 25 -125 C5 -145 -10 -90 0 0Z"/>
-        </g>
+<radialGradient id="petalBack" cx="50%" cy="80%" r="85%">
+<stop offset="0" stop-color="#ffc8e0"/>
+<stop offset=".45" stop-color="#f35c9d"/>
+<stop offset="1" stop-color="#78113f"/>
+</radialGradient>
 
-        <!-- Six long curved petals -->
-        <g class="petal petal-front">
-          <path d="M0 8 C-45 -5 -105 -55 -85 -105 C-70 -145 -35 -90 0 8Z"/>
-          <path d="M0 8 C45 -5 105 -55 85 -105 C70 -145 35 -90 0 8Z"/>
-          <path d="M0 8 C-15 -35 -35 -115 0 -145 C35 -115 15 -35 0 8Z"/>
-          <path d="M0 8 C-70 0 -120 35 -105 75 C-80 105 -35 55 0 8Z"/>
-          <path d="M0 8 C70 0 120 35 105 75 C80 105 35 55 0 8Z"/>
-        </g>
+<radialGradient id="petalInner" cx="50%" cy="90%" r="75%">
+<stop offset="0" stop-color="#fff6b2"/>
+<stop offset=".2" stop-color="#ffb64a"/>
+<stop offset=".55" stop-color="#ff6c9e"/>
+<stop offset="1" stop-color="#bd2367"/>
+</radialGradient>
 
-        <!-- Soft inner glow -->
-        <path class="petal-inner"
-          d="M0 12 C-20 -12 -30 -70 0 -112 C30 -70 20 -12 0 12Z"
-          opacity=".8"/>
+<filter id="petalGlow" x="-60%" y="-60%" width="220%" height="220%">
+<feGaussianBlur stdDeviation="3" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
 
-        <!-- Petal veins -->
-        <g class="petal-vein">
-          <path d="M0 8 Q-35 -50 -72 -98"/>
-          <path d="M0 8 Q35 -50 72 -98"/>
-          <path d="M0 8 Q-8 -65 0 -130"/>
-          <path d="M0 8 Q-60 35 -95 68"/>
-          <path d="M0 8 Q60 35 95 68"/>
-        </g>
+<!-- LILY FLOWER HEAD -->
 
-        <!-- Golden stamens -->
-        <g class="stamen">
-          <path d="M0 0 Q-18 -42 -38 -72"/>
-          <path d="M0 0 Q-8 -48 -12 -88"/>
-          <path d="M0 0 Q12 -45 18 -80"/>
-          <path d="M0 0 Q28 -30 48 -58"/>
-          <path d="M0 0 Q-28 -20 -58 -35"/>
-        </g>
+<g id="lilyHead">
 
-        <g class="anther">
-          <ellipse cx="-38" cy="-72" rx="7" ry="12" transform="rotate(-30 -38 -72)"/>
-          <ellipse cx="-12" cy="-88" rx="7" ry="12" transform="rotate(-8 -12 -88)"/>
-          <ellipse cx="18" cy="-80" rx="7" ry="12" transform="rotate(12 18 -80)"/>
-          <ellipse cx="48" cy="-58" rx="7" ry="12" transform="rotate(35 48 -58)"/>
-          <ellipse cx="-58" cy="-35" rx="7" ry="12" transform="rotate(-55 -58 -35)"/>
-        </g>
-      </g>
-    </defs>
-  </svg>
+<g class="petal petal-back">
+<path d="M0 0 C-35 -18 -65 -85 -25 -125 C-5 -145 10 -90 0 0Z"/>
+<path d="M0 0 C35 -18 65 -85 25 -125 C5 -145 -10 -90 0 0Z"/>
+</g>
 
-  <div class="garden">
+<g class="petal petal-front">
+<path d="M0 8 C-45 -5 -105 -55 -85 -105 C-70 -145 -35 -90 0 8Z"/>
+<path d="M0 8 C45 -5 105 -55 85 -105 C70 -145 35 -90 0 8Z"/>
+<path d="M0 8 C-15 -35 -35 -115 0 -145 C35 -115 15 -35 0 8Z"/>
+<path d="M0 8 C-70 0 -120 35 -105 75 C-80 105 -35 55 0 8Z"/>
+<path d="M0 8 C70 0 120 35 105 75 C80 105 35 55 0 8Z"/>
+</g>
 
-    <!-- Lily 1 -->
-    <svg class="flower one" viewBox="0 0 300 600" preserveAspectRatio="xMidYMax meet">
-      <path class="stem" d="M150 600 C135 470 180 340 145 205"/>
-      <path class="leaf" d="M145 470 C55 430 30 365 35 330 C105 345 150 400 145 470Z"/>
-      <path class="leaf" d="M155 390 C225 350 260 285 250 250 C190 275 155 325 155 390Z"/>
-      <path class="leaf" d="M140 535 C70 510 50 470 50 445 C110 460 140 490 140 535Z"/>
-      <g class="bloom" transform="translate(145 205) rotate(-12) scale(.72)">
-        <use href="#lilyHead"/>
-      </g>
-    </svg>
+<path class="petal-inner"
+d="M0 12 C-20 -12 -30 -70 0 -112 C30 -70 20 -12 0 12Z"
+opacity=".8"/>
 
-    <!-- Lily 2 -->
-    <svg class="flower two" viewBox="0 0 300 600" preserveAspectRatio="xMidYMax meet">
-      <path class="stem" d="M150 600 C175 450 125 320 155 170"/>
-      <path class="leaf" d="M155 455 C245 415 270 350 265 315 C195 335 155 390 155 455Z"/>
-      <path class="leaf" d="M145 360 C70 325 40 260 50 225 C110 255 145 305 145 360Z"/>
-      <path class="leaf" d="M160 520 C220 490 250 445 245 420 C190 435 160 475 160 520Z"/>
-      <g class="bloom" transform="translate(155 170) rotate(5) scale(.9)">
-        <use href="#lilyHead"/>
-      </g>
-    </svg>
+<g class="petal-vein">
+<path d="M0 8 Q-35 -50 -72 -98"/>
+<path d="M0 8 Q35 -50 72 -98"/>
+<path d="M0 8 Q-8 -65 0 -130"/>
+<path d="M0 8 Q-60 35 -95 68"/>
+<path d="M0 8 Q60 35 95 68"/>
+</g>
 
-    <!-- Lily 3 -->
-    <svg class="flower three" viewBox="0 0 300 600" preserveAspectRatio="xMidYMax meet">
-      <path class="stem" d="M150 600 C120 455 180 340 145 230"/>
-      <path class="leaf" d="M145 460 C65 425 35 360 40 330 C105 350 145 405 145 460Z"/>
-      <path class="leaf" d="M155 385 C235 345 260 285 250 250 C190 275 155 325 155 385Z"/>
-      <g class="bloom" transform="translate(145 230) rotate(-8) scale(.68)">
-        <use href="#lilyHead"/>
-      </g>
-    </svg>
+<g class="stamen">
+<path d="M0 0 Q-18 -42 -38 -72"/>
+<path d="M0 0 Q-8 -48 -12 -88"/>
+<path d="M0 0 Q12 -45 18 -80"/>
+<path d="M0 0 Q28 -30 48 -58"/>
+<path d="M0 0 Q-28 -20 -58 -35"/>
+</g>
 
-  </div>
+<g class="anther">
+<ellipse cx="-38" cy="-72" rx="7" ry="12"/>
+<ellipse cx="-12" cy="-88" rx="7" ry="12"/>
+<ellipse cx="18" cy="-80" rx="7" ry="12"/>
+<ellipse cx="48" cy="-58" rx="7" ry="12"/>
+<ellipse cx="-58" cy="-35" rx="7" ry="12"/>
+</g>
 
-  <div class="sparkle" style="top:25%;left:18%">✦</div>
-  <div class="sparkle" style="top:35%;left:75%;animation-delay:1s">✧</div>
-  <div class="sparkle" style="top:55%;left:48%;animation-delay:2s">✦</div>
-  <div class="sparkle" style="top:20%;left:60%;animation-delay:.5s">✧</div>
-  <div class="sparkle" style="top:65%;left:20%;animation-delay:1.5s">✦</div>
+</g>
 
-  <div class="firefly" style="left:15%;top:70%"></div>
-  <div class="firefly" style="left:75%;top:65%;animation-delay:2s"></div>
-  <div class="firefly" style="left:55%;top:40%;animation-delay:3s"></div>
-  <div class="firefly" style="left:35%;top:60%;animation-delay:1s"></div>
+</defs>
+</svg>
 
-  <div class="surprise">
-    <button onclick="openSurprise()">Open your surprise ❤️</button>
-    <div class="message" id="message"></div>
-  </div>
+<!-- THREE FLOWERS -->
+
+<div class="garden">
+
+<svg class="flower one" viewBox="0 0 300 700" preserveAspectRatio="xMidYMax meet">
+
+<path class="stem" d="M150 700 C135 520 180 350 145 205"/>
+
+<path class="leaf" style="animation-delay:1.5s"
+d="M145 500 C55 460 30 395 35 360 C105 375 150 430 145 500Z"/>
+
+<path class="leaf" style="animation-delay:2s"
+d="M155 420 C225 380 260 315 250 280 C190 305 155 355 155 420Z"/>
+
+<path class="leaf" style="animation-delay:2.5s"
+d="M140 580 C70 555 50 515 50 490 C110 505 140 535 140 580Z"/>
+
+<g class="bloom" transform="translate(145 205) rotate(-12) scale(.75)">
+<use href="#lilyHead"/>
+</g>
+
+</svg>
+
+<svg class="flower two" viewBox="0 0 300 700" preserveAspectRatio="xMidYMax meet">
+
+<path class="stem" d="M150 700 C175 500 125 330 155 170"/>
+
+<path class="leaf" style="animation-delay:1.5s"
+d="M155 475 C245 435 270 370 265 335 C195 355 155 410 155 475Z"/>
+
+<path class="leaf" style="animation-delay:2s"
+d="M145 390 C70 355 40 290 50 255 C110 285 145 335 145 390Z"/>
+
+<path class="leaf" style="animation-delay:2.5s"
+d="M160 560 C220 530 250 485 245 460 C190 475 160 515 160 560Z"/>
+
+<g class="bloom" transform="translate(155 170) rotate(5) scale(.95)">
+<use href="#lilyHead"/>
+</g>
+
+</svg>
+
+<svg class="flower three" viewBox="0 0 300 700" preserveAspectRatio="xMidYMax meet">
+
+<path class="stem" d="M150 700 C120 505 180 360 145 230"/>
+
+<path class="leaf" style="animation-delay:1.5s"
+d="M145 480 C65 445 35 380 40 350 C105 370 145 425 145 480Z"/>
+
+<path class="leaf" style="animation-delay:2s"
+d="M155 405 C235 365 260 305 250 270 C190 295 155 345 155 405Z"/>
+
+<g class="bloom" transform="translate(145 230) rotate(-8) scale(.72)">
+<use href="#lilyHead"/>
+</g>
+
+</svg>
+
 </div>
 
+<!-- STARS -->
+
+<div class="sparkle" style="top:25%;left:18%">✦</div>
+<div class="sparkle" style="top:35%;left:75%;animation-delay:1s">✧</div>
+<div class="sparkle" style="top:55%;left:48%;animation-delay:2s">✦</div>
+<div class="sparkle" style="top:20%;left:60%;animation-delay:.5s">✧</div>
+<div class="sparkle" style="top:65%;left:20%;animation-delay:1.5s">✦</div>
+<div class="sparkle" style="top:45%;left:90%;animation-delay:.8s">✧</div>
+
+<!-- FIREFLIES -->
+
+<div class="firefly" style="left:15%;top:70%"></div>
+<div class="firefly" style="left:75%;top:65%;animation-delay:2s"></div>
+<div class="firefly" style="left:55%;top:40%;animation-delay:3s"></div>
+<div class="firefly" style="left:35%;top:60%;animation-delay:1s"></div>
+<div class="firefly" style="left:85%;top:45%;animation-delay:4s"></div>
+
+<!-- FLOATING HEARTS -->
+
+<div class="heart" style="left:10%;animation-delay:1s">♥</div>
+<div class="heart" style="left:30%;animation-delay:4s">♡</div>
+<div class="heart" style="left:60%;animation-delay:2s">♥</div>
+<div class="heart" style="left:85%;animation-delay:5s">♡</div>
+<div class="heart" style="left:48%;animation-delay:7s">♥</div>
+
+<!-- SURPRISE -->
+
+<div class="surprise">
+
+<button id="surpriseButton">
+Open your surprise ❤️
+</button>
+
+<div class="message" id="message"></div>
+
+</div>
+
+</div>
 
 <script>
+
 const loveMessage =
-"I love you soooooo muchhh, you'll always be my baby and I'll always be your safe place I promise forever I LOVEEEEEEEEEE YOUUUUUUU SOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO MUCHHHHHHHH MUAHHHHHHHHH";
+"I love you soooooo muchhh, you'll always be my baby and I'll always be your safe place I promise forever , and i loveee youuuuu soooooooooooooooooooo muchhhhhhh muahhhhhhhhh illl always love youuuuu and make you my bwariii i promiseee❤️";
 
 let typingTimer;
 
-document.addEventListener("DOMContentLoaded", function () {
-  const button = document.querySelector(".surprise button");
+document.addEventListener("DOMContentLoaded", function() {
+
+  const button = document.getElementById("surpriseButton");
   const message = document.getElementById("message");
 
-  button.addEventListener("click", function () {
+  button.addEventListener("click", function() {
+
     message.style.display = "block";
     message.textContent = "";
 
@@ -414,14 +586,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let index = 0;
 
-    typingTimer = setInterval(function () {
+    typingTimer = setInterval(function() {
+
       message.textContent += loveMessage.charAt(index);
       index++;
 
       if (index >= loveMessage.length) {
         clearInterval(typingTimer);
       }
-    }, 45);
+
+    }, 55);
+
   });
+
 });
+
 </script>
+
+</body>
+</html>
